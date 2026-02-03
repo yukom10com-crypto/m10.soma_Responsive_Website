@@ -1,0 +1,202 @@
+@use '../2-tools/mixin' as *;
+
+.p-faq-main-visual {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: 0;
+    height: 180px;
+    background-color: var(--sub-color1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &__inner {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__title {
+        width: 340px;
+        height: 140px;
+        background-color: var(--white);
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: var(--font-family-en);
+        font-weight: 400;
+        font-size: 34px;
+        letter-spacing: 0.1em;
+        color: var(--text-color);
+        text-align: center;
+        margin: 0;
+    }
+}
+
+.p-faq-image-banner {
+    width: 100%;
+    height: 400px;
+    background-image: url('../../img/faq/page-title-faq.webp');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 0;
+}
+
+
+/* p-faq: FAQセクション*/
+.p-faq-section {
+    padding-bottom: 64px;
+    padding-top: 0px;
+
+
+    &__title-wrapper {
+        text-align: center;
+        margin-bottom: 56px;
+    }
+
+    &__intro {
+        font-size: 1.4rem;
+        /* 14px */
+        color: var(--text-color);
+        margin-bottom: 32px;
+        /* 下のタイトルとの余白 */
+    }
+
+    &__subtitle {
+        font-family: var(--font-family-ja);
+        font-weight: 500;
+        font-size: 1.4rem;
+        /* 14px */
+        color: var(--text-color);
+        margin-bottom: 8px;
+    }
+
+    &__title {
+        font-family: var(--font-family-en);
+        font-size: 2.4rem;
+        /* 24px */
+        letter-spacing: 0.1em;
+        color: var(--text-color);
+        margin: 0;
+    }
+}
+
+/* p-faq-list: FAQリストコンテナ */
+.p-faq-list {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* p-faq-item: 各FAQアイテム */
+.p-faq-item {
+    border-bottom: none;
+
+    &:first-child {
+        border-top: none;
+    }
+
+    margin-bottom: 8px;
+
+    /* チェックボックスを非表示にする */
+    &__checkbox {
+        display: none;
+    }
+
+    &__question {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 24px;
+        height: 45px;
+        background-color: #F0F5F0;
+        cursor: pointer;
+        font-size: 1.4rem;
+        color: var(--main-color);
+        /* テキスト色をメインカラーに */
+        position: relative;
+    }
+
+
+
+    /* FAQアイコン（+ / -）のデザイン */
+    &__icon {
+        position: relative;
+        width: 45px;
+        height: 45px;
+        background-color: var(--main-color);
+
+
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--white);
+            transition: transform 0.3s ease;
+        }
+
+        &::before {
+            width: 12px;
+            height: 2px;
+        }
+           
+        &::after {  
+            width: 2px;
+            height: 12px; 
+        }
+    }
+
+    
+    /* 回答コンテンツ（デフォルト非表示） */
+            &__answer-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease, padding 0.4s ease;
+                background-color: var(--white);
+                padding: 0 24px;
+            }
+
+            &__answer {
+                font-size: 1.4rem;
+                line-height: 1.6;
+                color: var(--gray1);
+                padding-top: 16px;
+                /* アニメーション後の余白 */
+                padding-bottom: 16px;
+                /* アニメーション後の余白 */
+            }
+
+
+            /* チェックが入った時（回答が開いた時）のスタイル */
+
+            &__checkbox:checked+&__question+&__answer-content {
+                max-height: 200px;
+                /* 回答の最大の高さに合わせて調整 */
+            }
+
+            &__checkbox:checked+&__question &__icon::after {
+                transform: translate(-50%, -50%) rotate(90deg);
+                /* 縦棒を非表示に */
+            }
+        }
+
+
+    /* --- レスポンシブ対応 (SPデザイン) --- */
+    @include mq {
+        .p-faq-section {
+
+            &__title-wrapper {
+                margin-bottom: 40px;
+            }
+        }
+
+        .p-faq-list {
+            padding-inline: var(--wrapper-padding);
+        }
+    }

@@ -1,0 +1,222 @@
+// TOPページ
+@use '../2-tools/mixin' as *;
+
+// メインビジュアル
+.p-topMv {
+    height: 250px;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @include mq {
+        height: 730px;
+    }
+}
+
+// コンセプト
+.p-topConcept {
+    padding-block: 64px;
+
+    .c-sectionTitle {
+        margin-bottom: 56px;
+    }
+
+    &__text {
+        font-size: 1.5rem;
+        margin-bottom: 32px;
+
+        p {
+            line-height: 1.7;
+
+            &:not(:first-child) {
+                margin-top: 8px;
+            }
+        }
+
+        br {
+            display: none;
+        }
+    }
+
+    &__link {
+        text-align: center;
+    }
+
+    @include mq {
+        &__text {
+            text-align: center;
+
+            br {
+                display: block;
+            }
+        }
+    }
+}
+
+// About
+.p-topAbout {
+    padding-block: 64px;
+    background-color: var(--sub-color1);
+
+    &__subSection--faq {
+        margin-bottom: 48px;
+    }
+
+    .c-sectionTitle {
+        margin-bottom: 56px;
+    }
+
+    .c-heading {
+        margin-bottom: 32px;
+    }
+
+    &__subSectionImg {
+        margin-bottom: 24px;
+    }
+
+    &__subSectionText {
+        margin-bottom: 24px;
+    }
+
+    &__subSectionLink {
+        text-align: center;
+    }
+
+    @include mq {
+        &__subSection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto 1fr;
+            gap: 32px 40px;
+        }
+
+        &__subSectionImg {
+            grid-column: 1 / 2;
+            grid-row: 1 / 4;
+        }
+
+        .c-heading {
+            margin-block: 0;
+        }
+
+        &__subSectionText {
+            margin-block: 0;
+        }
+
+        &__subSectionLink {
+            text-align: start;
+        }
+
+        // オリジナルショップ
+        &__subSection--shop &__subSectionImg {
+            grid-column: 2 / 3;
+        }
+    }
+}
+
+/* p-online-shop-banner: オンラインショップバナーセクション */
+.p-online-shop-banner {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background-image: url('../../img/common/online-shop.webp');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* オーバーレイ (緑色 #73A776, 透明度32%) */
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--main-color);
+        opacity: 0.32;
+    }
+
+    /* 内側のコンテナ */
+    &__inner {
+        position: relative; /* コンテンツをオーバーレイより前面に表示 */
+        text-align: center;
+    }
+
+    /* 小見出し */
+     &__subtitle {
+        display: block; 
+        font-size: 2.4rem; /* 24px */
+        letter-spacing: 0.1em; 
+        color: var(--white);
+        margin: 0;
+    }
+
+    /* 見出し (線付き) */
+    &__title {
+        display: flex; 
+        align-items: center;
+        justify-content: center; 
+        margin: 0;
+        
+        &::before,
+        &::after {
+            content: '';
+            display: block;
+            width: 100px; 
+            height: 1px; 
+            margin-inline: 21px;
+            border-top: 1px solid var(--white);
+        }
+
+        font-family: var(--font-family-en);
+        font-weight: 500; /* Medium */
+        font-size: 1.4rem; /* 14px */
+        letter-spacing: 0.1em;
+        color: var(--white);
+        margin-bottom: 40px;
+        line-height: normal; 
+    }
+
+    /* ボタン */
+    &__button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px 16px;
+        background-color: rgba(255, 255, 255, 0.2);
+        color: var(--white);
+        font-family: var(--font-family-en);
+        text-decoration: none;
+        font-size: 1.8rem;
+        border: 1px solid var(--white); 
+        width: 100%;
+        max-width: 200px;
+
+        /* ボタン内のアイコン */
+        &::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            background-color: var(--white);
+            mask-image: url('../../img/common/icon-outerlink.svg');
+            mask-size: contain;
+        }
+    }
+}
+
+/* --- レスポンシブ対応 (SPデザイン) --- */
+@media screen and (max-width: 768px) {
+    .p-online-shop-banner {
+        height: 200px;
+    }
+    .p-online-shop-banner__title {
+        font-size: 1.8rem;
+    }
+}

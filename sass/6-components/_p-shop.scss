@@ -1,0 +1,287 @@
+@use '../2-tools/mixin' as *;
+
+/* p-mobile-menu__nav: ナビゲーションリンク */
+.p-mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0; // 左端から配置し余白をなくす
+    width: 100%;
+    height: 100vh;
+    background-color: var(--sub-color1);
+    z-index: 9999;
+
+    // 初期状態：非表示
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &__inner {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center; // 中央揃え
+        position: relative;
+    }
+
+    &__logo {
+        margin-bottom: 40px;
+
+        img {
+            width: 180px; // サイズは適宜調整
+            height: auto;
+        }
+    }
+
+    &__nav {
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+        }
+
+        li {
+            margin-bottom: 24px;
+
+            a {
+                text-decoration: none;
+                color: var(--text-color);
+                font-size: 1.8rem;
+                display: block;
+
+                span {
+                    display: block;
+                    font-size: 1.2rem;
+                    margin-top: 4px;
+                }
+            }
+        }
+    }
+
+    &__online-shop-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 240px;
+        height: 60px;
+        border: 1px solid var(--white);
+        color: var(--white);
+        text-decoration: none;
+        margin-top: 40px;
+
+        // アイコンのパス修正
+        &::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            background-color: var(--white);
+            -webkit-mask: url('../../img/common/icon-cart.svg') no-repeat center / contain;
+            mask: url('../../img/common/icon-cart.svg') no-repeat center / contain;
+        }
+    }
+
+    &__close-button {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+    }
+}
+
+
+
+/* p-shop: 店舗情報セクション全体 */
+.p-shop {
+    padding: 60px 0;
+
+    // SPでは余白を、PCでは中央寄せを制御
+    @include mq {
+        padding: 40px 20px;
+    }
+
+    &__inner {
+        padding-inline: var(--wrapper-padding);
+        max-width: var(--wrapper-max-width);
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 5%;
+        }
+    }
+}
+
+/* p-shop__information: 情報エリア */
+.p-shop__information {
+    background-color: var(--white);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        width: 48%; // PC：情報の幅
+    }
+
+    &Title {
+        width: 100%;
+        font-weight: 500;
+        font-size: 1.6rem;
+        color: var(--text-color);
+        text-align: center;
+        border-top: 1px solid var(--sub-color2);
+        border-bottom: 3px solid var(--sub-color2);
+        padding: 25px 0;
+        margin-bottom: 30px;
+
+        // デザインの "Shop" サブタイトルを擬似要素で追加
+        &::after {
+            content: "Shop";
+            display: block;
+            font-family: var(--font-family-en);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+    }
+
+    &Text {
+        font-size: 1.4rem;
+        line-height: 1.6;
+        color: var(--text-color);
+        margin-bottom: 16px;
+
+        @media (min-width: 768px) {
+            text-align: left;
+        }
+
+        &Contact {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+    }
+}
+
+/* 電話番号ボタン */
+.p-shop__tel {
+    display: inline-flex; // inline-flexにすることで文字幅に合わせる
+    align-items: center;
+    width: 200px;
+    height: 50px;
+    background-color: var(--sub-color1);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-family: var(--font-family-en);
+    font-size: 1.8rem;
+    color: var(--text-color);
+    text-decoration: none;
+    margin-top: 16px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-left: 44px; // アイコン分の余白
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        background-color: var(--main-color);
+        -webkit-mask: url('../../img/common/icon-phone.svg') no-repeat center / contain;
+        mask: url('../../img/common/icon-phone.svg') no-repeat center / contain;
+    }
+}
+
+/* 詳細リスト (dl) */
+.p-shop__informationDetail {
+    border-top: 1px solid var(--sub-color2);
+
+    div {
+        display: flex;
+        justify-content: space-between; // SPでも左右に振るか、縦並びにするか調整
+        padding: 16px 0;
+        border-bottom: 1px solid var(--sub-color2);
+
+        @include mq {
+            flex-direction: column; // SPでは項目名と内容を縦に
+            gap: 4px;
+        }
+    }
+
+    .dt {
+        font-size: 1.4rem;
+        color: var(--text-color);
+        font-weight: bold;
+    }
+
+    .dd {
+        font-size: 1.4rem;
+        color: var(--text-color);
+        margin-left: 0;
+
+        @include mq {
+            text-align: left;
+        }
+    }
+}
+
+
+/* p-shop__informationMap: 地図エリア */
+.p-shop__informationMap {
+    flex: 1;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        width: 45%; // PC：地図の幅
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 24px;
+        }
+
+
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 60px;
+            margin-left: auto; // 右寄せ
+            background-color: var(--white);
+            border: 1px solid var(--gray2);
+            color: var(--gray2);
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: 0.3s;
+
+            &:hover {
+                background-color: var(--gray2);
+                color: var(--white);
+            }
+        }
+    }}
+
+    

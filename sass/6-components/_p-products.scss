@@ -1,0 +1,224 @@
+.p-products-main-visual {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: 0;
+    height: 180px;
+    background-color: var(--sub-color1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &__inner {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__title {
+        width: 340px;
+        height: 140px;
+        background-color: var(--white);
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: var(--font-family-en);
+        font-weight: 400;
+        font-size: 34px;
+        letter-spacing: 0.1em;
+        color: var(--text-color);
+        text-align: center;
+        margin: 0;
+    }
+}
+
+.p-products-image-banner {
+    width: 100%;
+    height: 400px;
+    background-image: url('../../img/product-list/page-title-product-list.webp');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 0;
+}
+
+.p-section-heading {
+    margin-top: 64px;
+}
+
+
+/* p-productItem__list: 製品リスト全体 */
+.p-productItem__list {
+    padding: 64px 0; /* 上下の余白 (PC基準) */
+    background-color: var(--white); /* 白背景 */
+}
+
+/* p-productItem__listitem: 各製品アイテム */
+.p-productItem__listitem {
+    display: grid;
+    /* PC版: 2カラム (画像50%, テキスト50%) */
+    grid-template-columns: 1fr 1fr; 
+    gap: 40px; /* アイテム内の隙間 */
+    align-items: center; /* 垂直方向の中央揃え */
+    position:relative;
+    
+    /* 各アイテム間の余白 */
+    &:not(:last-child) {
+        margin-bottom: 64px;
+    }
+}
+
+/* p-productItem__listitem--alter: 偶数番目のアイテムの順序を入れ替える */
+.p-productItem__listitem--alter {
+    .p-productItem__listimg {
+        grid-column: 2 / 3; /* 画像を2列目（右側）に配置 */
+    }
+}
+
+.p-productItem__listimg {
+    /* 画像コンテナのスタイル */
+    width: 120%;
+    height: 520px; /* 画像の高さ */
+    
+    img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+    }
+}
+
+.p-productItem__listDescription {
+    position: absolute; /* 親要素 .p-productItem__listitem を基準に配置 */
+    background-color: rgba(255, 255, 255, 0.7); 
+    padding: 24px; /* ボックス内の余白 */
+    width: 45%; /* ボックスの幅を調整 */
+    right: 7%; /* 右側に配置 */
+    top: 50%; /* 垂直方向の中央に配置 */
+    transform: translateY(-50%); /* 垂直方向の中央揃えを調整 */
+     }
+
+  .p-productItem__listitem--alter {
+    .p-productItem__listDescription {
+        grid-column: 5 / 12; /* 画像を2列目（左側）に配置 */
+        left: 17%; /* 左側に配置 */
+    }}
+
+// .p-productItem__titlesub {
+//     display: flex; /* これで子要素が横並びになります */
+//     align-items: flex-end; /* 垂直方向の下揃え */
+//     justify-content: space-between; /* 左右に最大に離す */
+//     border-bottom: 1px solid var(--gray2); /* 下線の実線 */
+//     padding-bottom: 8px; /* テキストと線の余白 */
+//     margin-bottom: 20px; /* 下のテキストとの余白 */
+// }
+
+// .p-topItemlist__listTitleJa,
+// .p-topItemlist__listTitleEn {
+//     margin: 0; 
+// }
+
+.p-topItemlist__listTitleJa {
+    font-family: var(--font-family-ja);
+    font-weight: 500;
+    font-size: 2.0rem; /* 20px */
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+}
+
+.p-topItemlist__listTitleEn {
+    font-family: var(--font-family-en);
+    font-size: 1.4rem; /* 14px */
+    color: var(--gray2);
+    margin: 0;
+    display: flex;
+}
+
+.p-productItem__titlesub {
+    display: flex; /* Flexboxを有効にして横並びに */
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gray2); /* 下線の実線を追加 */
+    padding-bottom: 8px; /* テキストと線の余白 */
+}  
+
+
+
+.p-topItemlist__ListText {
+    font-size: 1.4rem; /* 14px */
+    line-height: 1.6;
+    color: var(--text-color);
+    margin-bottom: 24px;
+}
+
+.p-topItemlist__ListLink {
+    /* Moreボタンのスタイル */
+    display: inline-block;
+    padding: 10px 40px;
+    border: 1px solid var(--gray2);
+    color: var(--gray2);
+    font-family: var(--font-family-en);
+    text-decoration: none;
+}
+
+
+/* --- レスポンシブ対応 (SPデザイン) --- */
+@media screen and (max-width: 768px) {
+    /* ... メインビジュアルのSPスタイルは省略 ... */
+
+    .p-productItem__list {
+        padding: 40px 0; /* SP版の余白 */
+    }
+
+    .p-productItem__listitem {
+        /* SP版: 1カラム */
+        grid-template-columns: 1fr;
+        gap: 20px; 
+        position: static; /* position: relative; をリセット */
+        
+        &:not(:last-child) {
+            margin-bottom: 40px;
+        }
+    }
+    
+    /* SPでは順序の入れ替えをリセット */
+    .p-productItem__listitem--alter {
+       /* SPでは重ねる配置を解除し、通常の流れに戻す */
+        .p-productItem__listimg {
+             grid-column: 1 / 2;
+        }
+    }
+
+    .p-productItem__listimg {
+        height: 300px;
+    }
+
+    .p-productItem__listDescription {
+        padding-inline: 0;
+        grid-column: 1 / 2;
+        position: static; 
+        width: 100%;
+        align-items: center;
+        top: auto;
+        transform: none;
+        padding: 0;
+        margin-top: 20px; /* 画像の下に余白を追加 */
+        text-align: center;
+    }
+
+        .p-productItem__listitem--alter {
+       /* SPでは重ねる配置を解除し、通常の流れに戻す */
+        .p-productItem__listDescription {
+             grid-column: 1 / 2;
+        }
+    }
+
+    .p-topItemlist__listTitleJa {
+        font-size: 1.6rem;
+    }
+
+    .p-topItemlist__listTitleEn {
+        font-size: 1.2rem;
+    }
+}
